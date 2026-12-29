@@ -19,6 +19,7 @@ struct XcodeProbe {
         ]
         let simulatorKitCandidates = [
             developerDir + "/Library/PrivateFrameworks/SimulatorKit.framework/SimulatorKit",
+            developerDir + "/../SharedFrameworks/SimulatorKit.framework/SimulatorKit",
         ]
         let fileManager = FileManager.default
 
