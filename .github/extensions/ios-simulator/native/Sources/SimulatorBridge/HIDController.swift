@@ -169,6 +169,7 @@ final class HIDController {
     private func sendKeyDown(_ usage: HIDUsage, modifiers: [HIDUsage]) throws {
         for modifier in modifiers {
             try sendHID(usage: modifier, operation: 1)
+            usleep(40_000)
         }
         try sendHID(usage: usage, operation: 1)
     }
@@ -176,13 +177,14 @@ final class HIDController {
     private func sendKeyUp(_ usage: HIDUsage, modifiers: [HIDUsage]) throws {
         try sendHID(usage: usage, operation: 2)
         for modifier in modifiers.reversed() {
+            if !modifiers.isEmpty { usleep(40_000) }
             try sendHID(usage: modifier, operation: 2)
         }
     }
 
     private func pressKey(_ usage: HIDUsage, modifiers: [HIDUsage]) throws {
         try sendKeyDown(usage, modifiers: modifiers)
-        usleep(50_000)
+        usleep(modifiers.isEmpty ? 50_000 : 120_000)
         try sendKeyUp(usage, modifiers: modifiers)
     }
 
